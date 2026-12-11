@@ -1,0 +1,14 @@
+[
+  {
+    "question": "How many orders came from each customer segment in 2023?",
+    "sql": "SELECT c.segment, COUNT(*) AS order_count FROM fact_sales AS s JOIN dim_customer AS c ON c.customer_id = s.customer_id JOIN dim_date AS d ON d.date_id = s.date_id WHERE d.year = 2023 GROUP BY c.segment ORDER BY c.segment ASC"
+  },
+  {
+    "question": "Which product categories sold the most units in 2023?",
+    "sql": "SELECT p.category, SUM(s.quantity) AS units_sold FROM fact_sales AS s JOIN dim_product AS p ON p.product_id = s.product_id JOIN dim_date AS d ON d.date_id = s.date_id WHERE d.year = 2023 GROUP BY p.category ORDER BY units_sold DESC, p.category ASC"
+  },
+  {
+    "question": "How much did customers spend in total in 2023?",
+    "sql": "SELECT ROUND(SUM(s.amount), 2) AS total_sales FROM fact_sales AS s JOIN dim_date AS d ON d.date_id = s.date_id WHERE d.year = 2023"
+  }
+]

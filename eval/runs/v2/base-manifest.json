@@ -1,0 +1,22 @@
+{
+  "model": "models/base/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf",
+  "model_sha256": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+  "adapter_sha256": null,
+  "repair": true,
+  "database_sha256": "f9b66b971a51e18711672a39e9d53feb583b55b94c435c331874e94361010b61",
+  "prompt_system": "Translate the user's question into one read-only SQLite SELECT query. Use only the listed tables and columns. Return SQL only, without markdown or explanation.",
+  "few_shot_examples": [],
+  "generation": {
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 192,
+    "stream": false,
+    "lora": [
+      {
+        "id": 0,
+        "scale": 0.0
+      }
+    ]
+  },
+  "note": "Untouched base model. This is a baseline, not a fine-tuned result. One repair attempt is allowed when SQLite rejects the first query."
+}

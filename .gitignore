@@ -9,21 +9,37 @@ __pycache__/
 
 # heavy artifacts: models, checkpoints, raw datasets
 models/
+tools/llama/
 checkpoints/
 data/raw/
+data/processed/
+training/processed/
+training/output/
+training/received/
+training/ask-the-warehouse-colab-input.zip
+eval/runs/*
+!eval/runs/v2/
 *.safetensors
 *.gguf
 *.onnx
 *.bin
 
 # node
+.pip-cache/
 node_modules/
 web/dist/
+web/app/dist/
+.npm-cache/
 
 # secrets
 .env
 .env.*
+!web/app/.env.example
 
 # generated artifacts and logs
 warehouse/*.db
 web/spike/serve.log
+deploy/hf-space/adapter.gguf
+training/training/
+training/processed-v2/
+training/ask-the-warehouse-colab-input-v2.zip

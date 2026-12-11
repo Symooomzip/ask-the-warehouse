@@ -1,0 +1,322 @@
+[
+  {
+    "id": "top_customers_2025",
+    "category": "ranking_join",
+    "question_en": "Which five customers had the highest total sales amount in 2025? Show their city.",
+    "question_fr": "Quels sont les cinq clients avec le montant total des ventes le plus élevé en 2025 ? Affiche leur ville.",
+    "sql": "SELECT c.name, c.city, ROUND(SUM(s.amount), 2) AS total_sales FROM fact_sales AS s JOIN dim_customer AS c ON c.customer_id = s.customer_id JOIN dim_date AS d ON d.date_id = s.date_id WHERE d.year = 2025 GROUP BY c.customer_id, c.name, c.city ORDER BY total_sales DESC, c.customer_id ASC LIMIT 5",
+    "ordered": true
+  },
+  {
+    "id": "top_cities_2024",
+    "category": "ranking_join",
+    "question_en": "Show the five cities with the highest total sales amount in 2024.",
+    "question_fr": "Montre les cinq villes avec le montant total des ventes le plus élevé en 2024.",
+    "sql": "SELECT c.city, ROUND(SUM(s.amount), 2) AS total_sales FROM fact_sales AS s JOIN dim_customer AS c ON c.customer_id = s.customer_id JOIN dim_date AS d ON d.date_id = s.date_id WHERE d.year = 2024 GROUP BY c.city ORDER BY total_sales DESC, c.city ASC LIMIT 5",
+    "ordered": true
+  },
+  {
+    "id": "monthly_revenue_2024",
+    "category": "time_series",
+    "question_en": "What was the total sales amount for each month of 2024, in calendar order?",
+    "question_fr": "Quel était le montant total des ventes pour chaque mois de 2024, dans l'ordre du calendrier ?",
+    "sql": "SELECT d.month, ROUND(SUM(s.amount), 2) AS total_sales FROM fact_sales AS s JOIN dim_date AS d ON d.date_id = s.date_id WHERE d.year = 2024 GROUP BY d.month ORDER BY d.month ASC",
+    "ordered": true
+  },
+  {
+    "id": "top_products_units_2025",
+    "category": "ranking_join",
+    "question_en": "Which five products sold the most units in 2025?",
+    "question_fr": "Quels sont les cinq produits qui se sont vendus en plus grande quantité en 2025 ?",
+    "sql": "SELECT p.name, SUM(s.quantity) AS units_sold FROM fact_sales AS s JOIN dim_product AS p ON p.product_id = s.product_id JOIN dim_date AS d ON d.date_id = s.date_id WHERE d.year = 2025 GROUP BY p.product_id, p.name ORDER BY units_sold DESC, p.product_id ASC LIMIT 5",
+    "ordered": true
+  },
+  {
+    "id": "category_revenue_2025",
+    "category": "aggregation_join",
+    "question_en": "How much sales revenue did each product category generate in 2025?",
+    "question_fr": "Quel montant de ventes chaque catégorie de produits a-t-elle généré en 2025 ?",
+    "sql": "SELECT p.category, ROUND(SUM(s.amount), 2) AS total_sales FROM fact_sales AS s JOIN dim_product AS p ON p.product_id = s.product_id JOIN dim_date AS d ON d.date_id = s.date_id WHERE d.year = 2025 GROUP BY p.category ORDER BY total_sales DESC, p.category ASC",
+    "ordered": false
+  },
+  {
+    "id": "segment_discount_2024",
+    "category": "aggregation_join",
+    "question_en": "What was the average discount for each customer segment in 2024?",
+    "question_fr": "Quelle était la remise moyenne pour chaque segment de clients en 2024 ?",
+    "sql": "SELECT c.segment, ROUND(AVG(s.discount), 4) AS average_discount FROM fact_sales AS s JOIN dim_customer AS c ON c.customer_id = s.customer_id JOIN dim_date AS d ON d.date_id = s.date_id WHERE d.year = 2024 GROUP BY c.segment ORDER BY c.segment ASC",
+    "ordered": false
+  },
+  {
+    "id": "quarterly_revenue_2025",
+    "category": "time_series",
+    "question_en": "Show total sales amount by quarter in 2025.",
+    "question_fr": "Montre le montant total des ventes par trimestre en 2025.",
+    "sql": "SELECT d.quarter, ROUND(SUM(s.amount), 2) AS total_sales FROM fact_sales AS s JOIN dim_date AS d ON d.date_id = s.date_id WHERE d.year = 2025 GROUP BY d.quarter ORDER BY d.quarter ASC",
+    "ordered": true
+  },
+  {
+    "id": "weekend_revenue_2025",
+    "category": "filter_group",
+    "question_en": "Compare total 2025 sales amount on weekends and weekdays.",
+    "question_fr": "Compare le montant total des ventes de 2025 entre les week-ends et les jours de semaine.",
+    "sql": "SELECT CASE WHEN d.is_weekend = 1 THEN 'Weekend' ELSE 'Weekday' END AS day_type, ROUND(SUM(s.amount), 2) AS total_sales FROM fact_sales AS s JOIN dim_date AS d ON d.date_id = s.date_id WHERE d.year = 2025 GROUP BY d.is_weekend ORDER BY d.is_weekend ASC",
+    "ordered": false
+  },
+  {
+    "id": "active_customers_2025",
+    "category": "distinct_count",
+    "question_en": "How many distinct customers bought something in 2025?",
+    "question_fr": "Combien de clients distincts ont acheté quelque chose en 2025 ?",
+    "sql": "SELECT COUNT(DISTINCT s.customer_id) AS customer_count FROM fact_sales AS s JOIN dim_date AS d ON d.date_id = s.date_id WHERE d.year = 2025",
+    "ordered": false
+  },
+  {
+    "id": "city_category_2025",
+    "category": "multi_join",
+    "question_en": "For each city, which product category generated the most sales amount in 2025?",
+    "question_fr": "Pour chaque ville, quelle catégorie de produits a généré le montant de ventes le plus élevé en 2025 ?",
+    "sql": "WITH totals AS (SELECT c.city, p.category, ROUND(SUM(s.amount), 2) AS total_sales FROM fact_sales AS s JOIN dim_customer AS c ON c.customer_id = s.customer_id JOIN dim_product AS p ON p.product_id = s.product_id JOIN dim_date AS d ON d.date_id = s.date_id WHERE d.year = 2025 GROUP BY c.city, p.category), ranked AS (SELECT city, category, total_sales, ROW_NUMBER() OVER (PARTITION BY city ORDER BY total_sales DESC, category ASC) AS rank_in_city FROM totals) SELECT city, category, total_sales FROM ranked WHERE rank_in_city = 1 ORDER BY city ASC",
+    "ordered": false
+  },
+  {
+    "id": "sales_count_2024",
+    "category": "simple_count",
+    "ordered": false,
+    "question_en": "How many sales transactions were recorded in 2024?",
+    "question_fr": "Combien de transactions de vente ont été enregistrées en 2024 ?",
+    "sql": "SELECT COUNT(*) AS sale_count FROM fact_sales AS s JOIN dim_date AS d ON d.date_id = s.date_id WHERE d.year = 2024"
+  },
+  {
+    "id": "total_revenue_2025",
+    "category": "simple_aggregate",
+    "ordered": false,
+    "question_en": "What was the total sales amount in 2025?",
+    "question_fr": "Quel était le montant total des ventes en 2025 ?",
+    "sql": "SELECT ROUND(SUM(s.amount), 2) AS total_sales FROM fact_sales AS s JOIN dim_date AS d ON d.date_id = s.date_id WHERE d.year = 2025"
+  },
+  {
+    "id": "avg_sale_2024",
+    "category": "simple_aggregate",
+    "ordered": false,
+    "question_en": "What was the average sales amount per transaction in 2024?",
+    "question_fr": "Quel était le montant moyen des ventes par transaction en 2024 ?",
+    "sql": "SELECT ROUND(AVG(s.amount), 2) AS average_sale FROM fact_sales AS s JOIN dim_date AS d ON d.date_id = s.date_id WHERE d.year = 2024"
+  },
+  {
+    "id": "customers_per_city",
+    "category": "single_table_group",
+    "ordered": false,
+    "question_en": "How many customers are there in each city?",
+    "question_fr": "Combien de clients y a-t-il dans chaque ville ?",
+    "sql": "SELECT city, COUNT(*) AS customer_count FROM dim_customer GROUP BY city ORDER BY city ASC"
+  },
+  {
+    "id": "customers_per_segment",
+    "category": "single_table_group",
+    "ordered": false,
+    "question_en": "How many customers belong to each customer segment?",
+    "question_fr": "Combien de clients appartiennent à chaque segment de clients ?",
+    "sql": "SELECT segment, COUNT(*) AS customer_count FROM dim_customer GROUP BY segment ORDER BY segment ASC"
+  },
+  {
+    "id": "products_per_category",
+    "category": "single_table_group",
+    "ordered": false,
+    "question_en": "How many products are in each product category?",
+    "question_fr": "Combien de produits y a-t-il dans chaque catégorie de produits ?",
+    "sql": "SELECT category, COUNT(*) AS product_count FROM dim_product GROUP BY category ORDER BY category ASC"
+  },
+  {
+    "id": "most_expensive_products",
+    "category": "single_table_ranking",
+    "ordered": true,
+    "question_en": "List the five most expensive products with their unit price.",
+    "question_fr": "Liste les cinq produits les plus chers avec leur prix unitaire.",
+    "sql": "SELECT name, unit_price FROM dim_product ORDER BY unit_price DESC, product_id ASC LIMIT 5"
+  },
+  {
+    "id": "avg_price_category",
+    "category": "single_table_group",
+    "ordered": false,
+    "question_en": "What is the average unit price of the products in each category?",
+    "question_fr": "Quel est le prix unitaire moyen des produits dans chaque catégorie ?",
+    "sql": "SELECT category, ROUND(AVG(unit_price), 2) AS average_price FROM dim_product GROUP BY category ORDER BY category ASC"
+  },
+  {
+    "id": "casablanca_revenue_2025",
+    "category": "filter_join",
+    "ordered": false,
+    "question_en": "What was the total sales amount from customers in Casablanca in 2025?",
+    "question_fr": "Quel était le montant total des ventes des clients de Casablanca en 2025 ?",
+    "sql": "SELECT ROUND(SUM(s.amount), 2) AS total_sales FROM fact_sales AS s JOIN dim_customer AS c ON c.customer_id = s.customer_id JOIN dim_date AS d ON d.date_id = s.date_id WHERE c.city = 'Casablanca' AND d.year = 2025"
+  },
+  {
+    "id": "electronics_monthly_2025",
+    "category": "time_series",
+    "ordered": true,
+    "question_en": "Show the total Electronics sales amount for each month of 2025, in calendar order.",
+    "question_fr": "Montre le montant total des ventes de la catégorie Electronics pour chaque mois de 2025, dans l'ordre du calendrier.",
+    "sql": "SELECT d.month, ROUND(SUM(s.amount), 2) AS total_sales FROM fact_sales AS s JOIN dim_product AS p ON p.product_id = s.product_id JOIN dim_date AS d ON d.date_id = s.date_id WHERE p.category = 'Electronics' AND d.year = 2025 GROUP BY d.month ORDER BY d.month ASC"
+  },
+  {
+    "id": "yearly_revenue",
+    "category": "time_series",
+    "ordered": true,
+    "question_en": "What was the total sales amount for each year, from oldest to newest?",
+    "question_fr": "Quel était le montant total des ventes pour chaque année, de la plus ancienne à la plus récente ?",
+    "sql": "SELECT d.year, ROUND(SUM(s.amount), 2) AS total_sales FROM fact_sales AS s JOIN dim_date AS d ON d.date_id = s.date_id GROUP BY d.year ORDER BY d.year ASC"
+  },
+  {
+    "id": "corporate_top_products_2024",
+    "category": "ranking_join",
+    "ordered": true,
+    "question_en": "Which three products generated the highest sales amount from Corporate customers in 2024? Show the amount.",
+    "question_fr": "Quels sont les trois produits qui ont généré le montant de ventes le plus élevé auprès des clients Corporate en 2024 ? Affiche le montant.",
+    "sql": "SELECT p.name, ROUND(SUM(s.amount), 2) AS total_sales FROM fact_sales AS s JOIN dim_product AS p ON p.product_id = s.product_id JOIN dim_customer AS c ON c.customer_id = s.customer_id JOIN dim_date AS d ON d.date_id = s.date_id WHERE c.segment = 'Corporate' AND d.year = 2024 GROUP BY p.product_id, p.name ORDER BY total_sales DESC, p.product_id ASC LIMIT 3"
+  },
+  {
+    "id": "signups_2024_by_month",
+    "category": "date_function",
+    "ordered": true,
+    "question_en": "How many customers signed up in each month of 2024, in calendar order?",
+    "question_fr": "Combien de clients se sont inscrits chaque mois de 2024, dans l'ordre du calendrier ?",
+    "sql": "SELECT CAST(strftime('%m', signup_date) AS INTEGER) AS month, COUNT(*) AS signups FROM dim_customer WHERE strftime('%Y', signup_date) = '2024' GROUP BY month ORDER BY month ASC"
+  },
+  {
+    "id": "no_purchase_customers_2024",
+    "category": "subquery",
+    "ordered": false,
+    "question_en": "How many customers made no purchase at all in 2024?",
+    "question_fr": "Combien de clients n'ont fait aucun achat en 2024 ?",
+    "sql": "SELECT COUNT(*) AS customer_count FROM dim_customer WHERE customer_id NOT IN (SELECT s.customer_id FROM fact_sales AS s JOIN dim_date AS d ON d.date_id = s.date_id WHERE d.year = 2024)"
+  },
+  {
+    "id": "high_discount_share_2025",
+    "category": "conditional_aggregate",
+    "ordered": false,
+    "question_en": "What percentage of 2025 sales transactions had a discount of at least 0.2?",
+    "question_fr": "Quel pourcentage des transactions de vente de 2025 avait une remise d'au moins 0,2 ?",
+    "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN s.discount >= 0.2 THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM fact_sales AS s JOIN dim_date AS d ON d.date_id = s.date_id WHERE d.year = 2025"
+  },
+  {
+    "id": "best_month_2024",
+    "category": "ranking_time",
+    "ordered": false,
+    "question_en": "Which month of 2024 had the highest total sales amount, and what was that amount?",
+    "question_fr": "Quel mois de 2024 a eu le montant total des ventes le plus élevé, et quel était ce montant ?",
+    "sql": "SELECT d.month, ROUND(SUM(s.amount), 2) AS total_sales FROM fact_sales AS s JOIN dim_date AS d ON d.date_id = s.date_id WHERE d.year = 2024 GROUP BY d.month ORDER BY total_sales DESC LIMIT 1"
+  },
+  {
+    "id": "weekday_revenue_2025",
+    "category": "filter_group",
+    "ordered": false,
+    "question_en": "Show the total 2025 sales amount for each day of the week.",
+    "question_fr": "Montre le montant total des ventes de 2025 pour chaque jour de la semaine.",
+    "sql": "SELECT d.day_of_week, ROUND(SUM(s.amount), 2) AS total_sales FROM fact_sales AS s JOIN dim_date AS d ON d.date_id = s.date_id WHERE d.year = 2025 GROUP BY d.day_of_week ORDER BY d.day_of_week ASC"
+  },
+  {
+    "id": "multi_category_customers_2025",
+    "category": "having_subquery",
+    "ordered": false,
+    "question_en": "How many customers bought products from at least five different categories in 2025?",
+    "question_fr": "Combien de clients ont acheté des produits d'au moins cinq catégories différentes en 2025 ?",
+    "sql": "SELECT COUNT(*) AS customer_count FROM (SELECT s.customer_id FROM fact_sales AS s JOIN dim_product AS p ON p.product_id = s.product_id JOIN dim_date AS d ON d.date_id = s.date_id WHERE d.year = 2025 GROUP BY s.customer_id HAVING COUNT(DISTINCT p.category) >= 5)"
+  },
+  {
+    "id": "top_city_per_segment",
+    "category": "window",
+    "ordered": false,
+    "question_en": "For each customer segment, which city has the most customers, and how many?",
+    "question_fr": "Pour chaque segment de clients, quelle ville compte le plus de clients, et combien ?",
+    "sql": "WITH counts AS (SELECT segment, city, COUNT(*) AS customer_count FROM dim_customer GROUP BY segment, city), ranked AS (SELECT segment, city, customer_count, ROW_NUMBER() OVER (PARTITION BY segment ORDER BY customer_count DESC, city ASC) AS rn FROM counts) SELECT segment, city, customer_count FROM ranked WHERE rn = 1 ORDER BY segment ASC"
+  },
+  {
+    "id": "category_2024_vs_2025",
+    "category": "conditional_aggregate",
+    "ordered": false,
+    "question_en": "For each product category, show the total sales amount in 2024 and in 2025 as two columns.",
+    "question_fr": "Pour chaque catégorie de produits, montre le montant total des ventes en 2024 et en 2025 dans deux colonnes.",
+    "sql": "SELECT p.category, ROUND(SUM(CASE WHEN d.year = 2024 THEN s.amount ELSE 0 END), 2) AS sales_2024, ROUND(SUM(CASE WHEN d.year = 2025 THEN s.amount ELSE 0 END), 2) AS sales_2025 FROM fact_sales AS s JOIN dim_product AS p ON p.product_id = s.product_id JOIN dim_date AS d ON d.date_id = s.date_id GROUP BY p.category ORDER BY p.category ASC"
+  },
+  {
+    "id": "avg_quantity_category_2025",
+    "category": "aggregation_join",
+    "ordered": false,
+    "question_en": "What was the average quantity per sale for each product category in 2025?",
+    "question_fr": "Quelle était la quantité moyenne par vente pour chaque catégorie de produits en 2025 ?",
+    "sql": "SELECT p.category, ROUND(AVG(s.quantity), 2) AS average_quantity FROM fact_sales AS s JOIN dim_product AS p ON p.product_id = s.product_id JOIN dim_date AS d ON d.date_id = s.date_id WHERE d.year = 2025 GROUP BY p.category ORDER BY p.category ASC"
+  },
+  {
+    "id": "frequent_customers_2024",
+    "category": "ranking_join",
+    "ordered": true,
+    "question_en": "Which three customers made the most purchases in 2024, and how many purchases did each make?",
+    "question_fr": "Quels sont les trois clients qui ont fait le plus d'achats en 2024, et combien d'achats chacun a-t-il faits ?",
+    "sql": "SELECT c.name, COUNT(*) AS purchase_count FROM fact_sales AS s JOIN dim_customer AS c ON c.customer_id = s.customer_id JOIN dim_date AS d ON d.date_id = s.date_id WHERE d.year = 2024 GROUP BY c.customer_id, c.name ORDER BY purchase_count DESC, c.customer_id ASC LIMIT 3"
+  },
+  {
+    "id": "q4_2024_by_segment",
+    "category": "filter_group",
+    "ordered": false,
+    "question_en": "What was the total sales amount for each customer segment in the fourth quarter of 2024?",
+    "question_fr": "Quel était le montant total des ventes pour chaque segment de clients au quatrième trimestre 2024 ?",
+    "sql": "SELECT c.segment, ROUND(SUM(s.amount), 2) AS total_sales FROM fact_sales AS s JOIN dim_customer AS c ON c.customer_id = s.customer_id JOIN dim_date AS d ON d.date_id = s.date_id WHERE d.year = 2024 AND d.quarter = 4 GROUP BY c.segment ORDER BY c.segment ASC"
+  },
+  {
+    "id": "largest_sale_2025",
+    "category": "simple_aggregate",
+    "ordered": false,
+    "question_en": "What was the largest single sale amount in 2025?",
+    "question_fr": "Quel a été le montant de vente individuel le plus élevé en 2025 ?",
+    "sql": "SELECT MAX(s.amount) AS largest_sale FROM fact_sales AS s JOIN dim_date AS d ON d.date_id = s.date_id WHERE d.year = 2025"
+  },
+  {
+    "id": "best_city_avg_sale_2025",
+    "category": "ranking_join",
+    "ordered": false,
+    "question_en": "Which city had the highest average sales amount per transaction in 2025, and what was that average?",
+    "question_fr": "Quelle ville a eu le montant moyen par transaction le plus élevé en 2025, et quelle était cette moyenne ?",
+    "sql": "SELECT c.city, ROUND(AVG(s.amount), 2) AS average_sale FROM fact_sales AS s JOIN dim_customer AS c ON c.customer_id = s.customer_id JOIN dim_date AS d ON d.date_id = s.date_id WHERE d.year = 2025 GROUP BY c.city ORDER BY average_sale DESC LIMIT 1"
+  },
+  {
+    "id": "weekend_sales_count_2024",
+    "category": "filter_count",
+    "ordered": false,
+    "question_en": "How many sales transactions in 2024 happened on a weekend?",
+    "question_fr": "Combien de transactions de vente en 2024 ont eu lieu un week-end ?",
+    "sql": "SELECT COUNT(*) AS sale_count FROM fact_sales AS s JOIN dim_date AS d ON d.date_id = s.date_id WHERE d.year = 2024 AND d.is_weekend = 1"
+  },
+  {
+    "id": "monthly_active_customers_2025",
+    "category": "distinct_count",
+    "ordered": true,
+    "question_en": "How many distinct customers made a purchase in each month of 2025, in calendar order?",
+    "question_fr": "Combien de clients distincts ont fait un achat chaque mois de 2025, dans l'ordre du calendrier ?",
+    "sql": "SELECT d.month, COUNT(DISTINCT s.customer_id) AS customer_count FROM fact_sales AS s JOIN dim_date AS d ON d.date_id = s.date_id WHERE d.year = 2025 GROUP BY d.month ORDER BY d.month ASC"
+  },
+  {
+    "id": "sports_top_cities_2024",
+    "category": "ranking_join",
+    "ordered": true,
+    "question_en": "Show the three cities with the highest Sports sales amount in 2024, with the amount.",
+    "question_fr": "Montre les trois villes avec le montant de ventes Sports le plus élevé en 2024, avec le montant.",
+    "sql": "SELECT c.city, ROUND(SUM(s.amount), 2) AS total_sales FROM fact_sales AS s JOIN dim_customer AS c ON c.customer_id = s.customer_id JOIN dim_product AS p ON p.product_id = s.product_id JOIN dim_date AS d ON d.date_id = s.date_id WHERE p.category = 'Sports' AND d.year = 2024 GROUP BY c.city ORDER BY total_sales DESC, c.city ASC LIMIT 3"
+  },
+  {
+    "id": "running_total_2025",
+    "category": "window",
+    "ordered": true,
+    "question_en": "Show the monthly sales amount and the running total of sales amount for each month of 2025.",
+    "question_fr": "Montre le montant des ventes mensuel et le cumul du montant des ventes pour chaque mois de 2025.",
+    "sql": "WITH monthly AS (SELECT d.month, SUM(s.amount) AS total_sales FROM fact_sales AS s JOIN dim_date AS d ON d.date_id = s.date_id WHERE d.year = 2025 GROUP BY d.month) SELECT month, ROUND(total_sales, 2) AS total_sales, ROUND(SUM(total_sales) OVER (ORDER BY month), 2) AS running_total FROM monthly ORDER BY month ASC"
+  },
+  {
+    "id": "retail_share_2025",
+    "category": "conditional_aggregate",
+    "ordered": false,
+    "question_en": "What share of the 2025 sales amount came from Retail customers, as a percentage?",
+    "question_fr": "Quelle part du montant des ventes de 2025 provient des clients Retail, en pourcentage ?",
+    "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN c.segment = 'Retail' THEN s.amount ELSE 0 END) / SUM(s.amount), 2) AS retail_percentage FROM fact_sales AS s JOIN dim_customer AS c ON c.customer_id = s.customer_id JOIN dim_date AS d ON d.date_id = s.date_id WHERE d.year = 2025"
+  }
+]

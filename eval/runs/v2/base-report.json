@@ -1,0 +1,658 @@
+{
+  "evaluated": 80,
+  "passed": 4,
+  "execution_accuracy": 0.05,
+  "lenient_passed": 6,
+  "lenient_accuracy": 0.075,
+  "counts": {
+    "total": 80,
+    "passed": 4,
+    "lenient_passed": 6,
+    "ok": 41,
+    "execution_error": 33,
+    "matched": 4,
+    "row_limit": 2
+  },
+  "details": [
+    {
+      "id": "top_customers_2025",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "ranking_join"
+    },
+    {
+      "id": "top_customers_2025",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "ranking_join"
+    },
+    {
+      "id": "top_cities_2024",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "ranking_join"
+    },
+    {
+      "id": "top_cities_2024",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "ranking_join"
+    },
+    {
+      "id": "monthly_revenue_2024",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "time_series"
+    },
+    {
+      "id": "monthly_revenue_2024",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "time_series"
+    },
+    {
+      "id": "top_products_units_2025",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "ranking_join"
+    },
+    {
+      "id": "top_products_units_2025",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "ranking_join"
+    },
+    {
+      "id": "category_revenue_2025",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "aggregation_join"
+    },
+    {
+      "id": "category_revenue_2025",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "aggregation_join"
+    },
+    {
+      "id": "segment_discount_2024",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "aggregation_join"
+    },
+    {
+      "id": "segment_discount_2024",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "aggregation_join"
+    },
+    {
+      "id": "quarterly_revenue_2025",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "time_series"
+    },
+    {
+      "id": "quarterly_revenue_2025",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "time_series"
+    },
+    {
+      "id": "weekend_revenue_2025",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "filter_group"
+    },
+    {
+      "id": "weekend_revenue_2025",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "filter_group"
+    },
+    {
+      "id": "active_customers_2025",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "distinct_count"
+    },
+    {
+      "id": "active_customers_2025",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "distinct_count"
+    },
+    {
+      "id": "city_category_2025",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "multi_join"
+    },
+    {
+      "id": "city_category_2025",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "multi_join"
+    },
+    {
+      "id": "sales_count_2024",
+      "language": "en",
+      "passed": true,
+      "lenient_passed": true,
+      "status": "ok",
+      "category": "simple_count"
+    },
+    {
+      "id": "sales_count_2024",
+      "language": "fr",
+      "passed": true,
+      "lenient_passed": true,
+      "status": "ok",
+      "category": "simple_count"
+    },
+    {
+      "id": "total_revenue_2025",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "simple_aggregate"
+    },
+    {
+      "id": "total_revenue_2025",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "simple_aggregate"
+    },
+    {
+      "id": "avg_sale_2024",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": true,
+      "status": "ok",
+      "category": "simple_aggregate"
+    },
+    {
+      "id": "avg_sale_2024",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "simple_aggregate"
+    },
+    {
+      "id": "customers_per_city",
+      "language": "en",
+      "passed": true,
+      "lenient_passed": true,
+      "status": "ok",
+      "category": "single_table_group"
+    },
+    {
+      "id": "customers_per_city",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": true,
+      "status": "ok",
+      "category": "single_table_group"
+    },
+    {
+      "id": "customers_per_segment",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "row_limit",
+      "category": "single_table_group"
+    },
+    {
+      "id": "customers_per_segment",
+      "language": "fr",
+      "passed": true,
+      "lenient_passed": true,
+      "status": "ok",
+      "category": "single_table_group"
+    },
+    {
+      "id": "products_per_category",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "single_table_group"
+    },
+    {
+      "id": "products_per_category",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "single_table_group"
+    },
+    {
+      "id": "most_expensive_products",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "single_table_ranking"
+    },
+    {
+      "id": "most_expensive_products",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "single_table_ranking"
+    },
+    {
+      "id": "avg_price_category",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "single_table_group"
+    },
+    {
+      "id": "avg_price_category",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "single_table_group"
+    },
+    {
+      "id": "casablanca_revenue_2025",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "filter_join"
+    },
+    {
+      "id": "casablanca_revenue_2025",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "filter_join"
+    },
+    {
+      "id": "electronics_monthly_2025",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "time_series"
+    },
+    {
+      "id": "electronics_monthly_2025",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "time_series"
+    },
+    {
+      "id": "yearly_revenue",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "time_series"
+    },
+    {
+      "id": "yearly_revenue",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "time_series"
+    },
+    {
+      "id": "corporate_top_products_2024",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "ranking_join"
+    },
+    {
+      "id": "corporate_top_products_2024",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "ranking_join"
+    },
+    {
+      "id": "signups_2024_by_month",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "date_function"
+    },
+    {
+      "id": "signups_2024_by_month",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "date_function"
+    },
+    {
+      "id": "no_purchase_customers_2024",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "subquery"
+    },
+    {
+      "id": "no_purchase_customers_2024",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "subquery"
+    },
+    {
+      "id": "high_discount_share_2025",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "conditional_aggregate"
+    },
+    {
+      "id": "high_discount_share_2025",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "conditional_aggregate"
+    },
+    {
+      "id": "best_month_2024",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "ranking_time"
+    },
+    {
+      "id": "best_month_2024",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "ranking_time"
+    },
+    {
+      "id": "weekday_revenue_2025",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "filter_group"
+    },
+    {
+      "id": "weekday_revenue_2025",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "filter_group"
+    },
+    {
+      "id": "multi_category_customers_2025",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "having_subquery"
+    },
+    {
+      "id": "multi_category_customers_2025",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "having_subquery"
+    },
+    {
+      "id": "top_city_per_segment",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "window"
+    },
+    {
+      "id": "top_city_per_segment",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "window"
+    },
+    {
+      "id": "category_2024_vs_2025",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "conditional_aggregate"
+    },
+    {
+      "id": "category_2024_vs_2025",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "conditional_aggregate"
+    },
+    {
+      "id": "avg_quantity_category_2025",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "aggregation_join"
+    },
+    {
+      "id": "avg_quantity_category_2025",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "aggregation_join"
+    },
+    {
+      "id": "frequent_customers_2024",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "ranking_join"
+    },
+    {
+      "id": "frequent_customers_2024",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "ranking_join"
+    },
+    {
+      "id": "q4_2024_by_segment",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "row_limit",
+      "category": "filter_group"
+    },
+    {
+      "id": "q4_2024_by_segment",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "filter_group"
+    },
+    {
+      "id": "largest_sale_2025",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "simple_aggregate"
+    },
+    {
+      "id": "largest_sale_2025",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "simple_aggregate"
+    },
+    {
+      "id": "best_city_avg_sale_2025",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "ranking_join"
+    },
+    {
+      "id": "best_city_avg_sale_2025",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "ranking_join"
+    },
+    {
+      "id": "weekend_sales_count_2024",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "filter_count"
+    },
+    {
+      "id": "weekend_sales_count_2024",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "filter_count"
+    },
+    {
+      "id": "monthly_active_customers_2025",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "distinct_count"
+    },
+    {
+      "id": "monthly_active_customers_2025",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "distinct_count"
+    },
+    {
+      "id": "sports_top_cities_2024",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "ranking_join"
+    },
+    {
+      "id": "sports_top_cities_2024",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "ranking_join"
+    },
+    {
+      "id": "running_total_2025",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "window"
+    },
+    {
+      "id": "running_total_2025",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "ok",
+      "category": "window"
+    },
+    {
+      "id": "retail_share_2025",
+      "language": "en",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "conditional_aggregate"
+    },
+    {
+      "id": "retail_share_2025",
+      "language": "fr",
+      "passed": false,
+      "lenient_passed": false,
+      "status": "execution_error",
+      "category": "conditional_aggregate"
+    }
+  ]
+}

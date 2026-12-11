@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f3f5f8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d5fe0'/%3E%3Cpath d='M8 12h16v12H8z' fill='%23fff'/%3E%3Cpath d='M6 12l10-5 10 5' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M12 17h8M12 20h5' stroke='%231d5fe0' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+// Apply the saved theme before first paint; Daylight is the default.
+(function(){var t;try{t=localStorage.getItem('atw-theme')}catch(e){}
+if(['daylight','aurora','lagoon'].indexOf(t)<0)t='daylight';
+document.documentElement.dataset.theme=t})();
+</script>
+<title>Ask the Warehouse — Sorting Floor</title>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<a class="skip" href="#playground">Skip to playground</a>
+<div class="shell">
+<header class="mast">
+ <div><div class="small">English or French → SQL → evidence</div><a href="#" class="brand">ASK THE <b>WAREHOUSE.</b></a></div>
+ <div class="mast-right"><div class="mast-top"><div class="theme-pick" role="radiogroup" aria-label="Colour theme"><span class="theme-label" aria-hidden="true">Theme</span><button type="button" role="radio" data-theme-option="daylight" aria-checked="false" title="Daylight" aria-label="Daylight"><i class="sw sw-daylight"></i></button><button type="button" role="radio" data-theme-option="aurora" aria-checked="false" title="Aurora" aria-label="Aurora"><i class="sw sw-aurora"></i></button><button type="button" role="radio" data-theme-option="lagoon" aria-checked="false" title="Lagoon" aria-label="Lagoon"><i class="sw sw-lagoon"></i></button></div><nav class="nav" aria-label="Primary"><a href="#playground" aria-current="page">Playground</a><a href="#anatomy">Query anatomy</a><a href="#output">Results</a><a href="#know">Data</a><a href="#footer">Method</a></nav></div><div class="mast-note">A small open model. A read-only warehouse. A visible answer.</div></div>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+ <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile"><a href="#playground">Playground</a><a href="#anatomy">Query anatomy</a><a href="#output">Results</a><a href="#know">Data</a><a href="#footer">Method</a></nav>
+</header>
+<main>
+ <section class="intro" aria-labelledby="intro-title">
+  <div class="intro-main">
+   <h1 id="intro-title">Ask a sales question. <em>Inspect every step.</em></h1>
+   <p>Follow a sales question from its first words to the rows it returns.</p>
+   <div class="intro-actions"><a class="primary" href="#question">Ask a question →</a><a class="secondary" href="./">Play example</a></div>
+  </div>
+  <figure class="sorter" id="sorting-floor" aria-label="Conveyor showing the live query's progress">
+   <div class="sorter-picture" id="sorter-picture" aria-hidden="true"></div>
+   <figcaption>
+    <div class="stops" role="group" aria-label="Live query stages">
+     <button disabled type="button" data-stop="0" aria-pressed="true">Question</button>
+     <button disabled type="button" data-stop="1" aria-pressed="false">SQL</button>
+     <button disabled type="button" data-stop="2" aria-pressed="false">Check</button>
+     <button disabled type="button" data-stop="3" aria-pressed="false">Rows</button>
+    </div>
+   </figcaption>
+  </figure>
+  <div class="eval">
+   <div class="label">Evaluation</div><h2>Execution accuracy</h2>
+   <dl class="eval-grid"><div><dt>Base model</dt><dd>6 / 80</dd></div><div><dt>Base + 3 examples</dt><dd>13 / 80</dd></div><div><dt>LoRA pilot 1</dt><dd>4 / 80</dd></div></dl>
+   <p class="eval-note">40 questions × EN/FR on an unseen warehouse. Schema-aware retry adds 2 each. <a href="https://github.com/Symooomzip/ask-the-warehouse/blob/main/docs/evaluation.md">Method</a></p>
+  </div>
+ </section>
+
+ <div class="strip"><span><strong>LIVE QUERY</strong> · <span id="sql-status" role="status">Ready for a question.</span></span><span id="connection" class="connection waiting">Connecting…</span></div>
+ <p class="wake-note" id="wake-note" hidden>The demo runs on free hosting that sleeps when idle. The first visit can take up to a minute while the model loads; this page connects by itself.</p>
+ <div class="readouts">
+  <div class="readout phase"><small>Sequence</small><strong id="run-mode">READY</strong></div>
+  <div class="readout"><small>First token</small><strong id="first-token">--</strong><div class="sub">milliseconds</div></div>
+  <div class="readout"><small>Attempts</small><strong id="attempts">--</strong><div class="sub">2 = repaired after an error</div></div>
+  <div class="readout"><small>Rows returned</small><strong id="row-count">--</strong></div>
+ </div>
+ <div class="lane" id="playground">
+  <section class="station"><h2><label for="question">Question</label><b>01 / IN</b></h2><p>Ask in English or French. <a href="#know" class="inline-link">Not sure what to ask? Browse the data ↓</a></p><textarea class="live-question" id="question">Which five cities had the highest sales in 2025?</textarea>
+<div class="examples"><span>TRY A QUESTION</span><button type="button" data-question="Which five cities had the highest sales in 2025?">Top cities</button><button type="button" data-question="What was the total sales amount by month in 2024?">Monthly sales</button><button type="button" data-question="Combien de clients distincts ont acheté quelque chose en 2025 ?">Clients actifs (FR)</button></div>
+   <button class="primary" id="run">Run question →</button></section>
+  <section class="station"><h2>Translate<b>02 / SQL</b></h2><p>Qwen2.5-Coder 0.5B writes SQL from the table definitions.</p>
+   <fieldset class="model-pick"><legend>Model</legend>
+    <label><input type="radio" name="model" value="base" checked><span>Base + 3 examples</span></label>
+    <label><input type="radio" name="model" value="tuned"><span>Fine-tuned (LoRA)</span></label>
+    <label><input type="radio" name="model" value="compare"><span>Compare both</span></label>
+   </fieldset>
+   <label class="repair-toggle"><input type="checkbox" id="repair" checked> Retry once if SQLite rejects the SQL</label></section>
+  <section class="station"><h2>Check<b>03 / GUARD</b></h2><p>Only one read-only query may run. Errors go back to the model once for a fix.</p><div class="item"><span>Statement</span><span>SELECT / WITH</span></div><div class="item"><span>Limits</span><span>100 rows · 2 s</span></div></section>
+  <section class="station"><h2>Deliver<b>04 / OUT</b></h2><p>SQLite returns rows from the fictional sales warehouse.</p><a href="#output">View results ↓</a></section>
+ </div>
+ <section class="anatomy" id="anatomy"><h2>Query anatomy</h2><div class="mapping">Question → SQL → guard → rows</div><p class="hint">Pick “Compare both” to see what fine-tuning changed.</p></section>
+ <div class="outputs" id="outputs">
+  <div class="output placeholder" id="output">
+   <section class="code-panel"><div class="panel-head"><h2>SQL output <small>· live</small></h2></div><div class="code-viewport"><pre><code>Run a question to see its SQL.</code></pre></div></section>
+   <section class="result-panel"><div class="panel-head"><h2>Returned rows</h2><small>Fictional sales</small></div><div class="result-body">Waiting for a query.</div></section>
+  </div>
+ </div>
+ <template id="card-template">
+  <article class="output run-card">
+   <section class="code-panel"><div class="panel-head"><h2>SQL · <span data-part="name"></span></h2><span class="sql-badge" data-part="badge">WAITING</span><button class="copy" data-part="copy" disabled>Copy SQL</button></div>
+    <div class="attempt" data-part="attempt" hidden><p><strong>Attempt 1 rejected:</strong> <span data-part="attempt-error"></span></p><pre><code></code></pre><p class="hint-line"><strong>Hint sent with the retry:</strong> <span data-part="hint"></span></p></div>
+    <div class="code-viewport"><pre><code class="sql-output" data-part="sql"></code></pre></div>
+    <div class="panel-foot"><span data-part="status">Waiting for the first SQL token…</span><span data-part="timing"></span></div></section>
+   <section class="result-panel"><div class="panel-head"><h2>Result</h2><small data-part="rows">WAITING FOR SQL</small><button class="copy" data-part="csv" type="button" hidden>Download CSV</button></div><div class="result-chart" data-part="chart"></div><div class="result-body" data-part="table"><p class="empty">Waiting for a checked query.</p></div></section>
+  </article>
+ </template>
+ <section class="know" id="know" aria-labelledby="know-title" aria-busy="true">
+  <div class="know-head"><div><div class="label">Know the warehouse</div><h2 id="know-title">What's inside, and what you can ask</h2></div><p>Fictional sales for a Moroccan retailer, 2023–2025. Computed in your browser from the same SQLite file the model queries. Press <b>Ask this</b> on any card to try it.</p></div>
+  <div class="dashboard" id="dashboard"><p class="empty">Loading the warehouse…</p></div>
+  <div class="explorer" id="explorer"></div>
+ </section>
+ </main><footer id="footer" class="footer"><span>Ask the Warehouse · Sorting Floor</span><span>The model receives the question and table definitions. SQLite runs in your browser.</span></footer></div>
+ <script type="module" src="/src/main.js"></script></body></html>

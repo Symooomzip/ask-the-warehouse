@@ -1,0 +1,19 @@
+{
+  "name": "ask-the-warehouse-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test src/sqlGuard.test.js src/results.test.js"
+  },
+  "dependencies": {
+    "sql.js": "1.17.0",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.0"
+  }
+}
