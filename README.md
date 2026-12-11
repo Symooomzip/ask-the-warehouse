@@ -6,6 +6,10 @@ sales data warehouse; you get a table and a chart, and can see every step.
 
 **[Try it live →](https://symooomzip.github.io/ask-the-warehouse/live.html)** · [Recorded example](https://symooomzip.github.io/ask-the-warehouse/) · [Evaluation](docs/evaluation.md)
 
+[![A question typed in the live demo: the model streams SQL, it runs in the browser, and a chart, summary and table appear, followed by the warehouse dashboard](docs/demo.gif)](https://symooomzip.github.io/ask-the-warehouse/live.html)
+
+<sub>Recorded on the live site with [`tools/record_demo.py`](tools/record_demo.py) (headless Edge via Playwright).</sub>
+
 > The model runs on AWS Lambda, which shuts down when idle. The first question
 > after a quiet period takes about 40 seconds while it wakes; the page says so.
 
