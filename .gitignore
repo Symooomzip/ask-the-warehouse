@@ -43,3 +43,4 @@ deploy/hf-space/adapter.gguf
 training/training/
 training/processed-v2/
 training/ask-the-warehouse-colab-input-v2.zip
+deploy/aws-lambda/adapter.gguf

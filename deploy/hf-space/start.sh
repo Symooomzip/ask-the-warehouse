@@ -5,7 +5,7 @@ set -e
   --model /models/base.gguf \
   --lora /models/adapter.gguf --lora-init-without-apply \
   --host 127.0.0.1 --port 8080 \
-  --ctx-size 4096 --parallel 2 --threads "${LLAMA_THREADS:-2}" \
+  --ctx-size "${LLAMA_CTX:-4096}" --parallel "${LLAMA_PARALLEL:-2}" --threads "${LLAMA_THREADS:-2}" \
   --no-webui --log-disable &
 
 exec /opt/venv/bin/uvicorn app:app --host 0.0.0.0 --port 7860 --proxy-headers --forwarded-allow-ips="*"
