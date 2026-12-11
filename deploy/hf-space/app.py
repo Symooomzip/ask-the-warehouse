@@ -45,7 +45,7 @@ day = {"date": time.strftime("%Y-%m-%d"), "count": 0}
 
 
 def client_ip(request: Request) -> str:
-    # Hugging Face's proxy sets X-Forwarded-For; the first address is the visitor.
+    # The Lambda Function URL (or Hugging Face proxy) sets X-Forwarded-For; the first address is the visitor.
     forwarded = request.headers.get("x-forwarded-for", "")
     return forwarded.split(",")[0].strip() or (request.client.host if request.client else "unknown")
 

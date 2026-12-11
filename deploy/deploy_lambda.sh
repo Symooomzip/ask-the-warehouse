@@ -15,6 +15,7 @@ NAME="ask-the-warehouse-api"
 AWS="${AWS_CLI:-aws}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/.." && pwd)"
+ADAPTER="${ADAPTER:-$ROOT/models/adapter/pilot-001-f16.gguf}"   # override to deploy another adapter
 export MSYS_NO_PATHCONV=1   # keep Git Bash from rewriting ARNs and paths
 
 ACCOUNT="$($AWS sts get-caller-identity --query Account --output text --region "$REGION")"
@@ -29,7 +30,7 @@ $AWS ecr put-lifecycle-policy --repository-name "$NAME" --region "$REGION" --lif
   '{"rules":[{"rulePriority":1,"description":"keep latest only","selection":{"tagStatus":"any","countType":"imageCountMoreThan","countNumber":1},"action":{"type":"expire"}}]}' >/dev/null
 
 # 2. Build (x86_64, Docker v2 manifest as Lambda requires) and push.
-cp "$ROOT/models/adapter/pilot-001-f16.gguf" "$HERE/aws-lambda/adapter.gguf"
+cp "$ADAPTER" "$HERE/aws-lambda/adapter.gguf"
 # docker.exe on Windows needs Windows paths (Git Bash path conversion is off above).
 DHERE="$HERE"; command -v cygpath >/dev/null 2>&1 && DHERE="$(cygpath -w "$HERE")"
 docker build --platform linux/amd64 --provenance=false -f "$DHERE/aws-lambda/Dockerfile" -t "$IMAGE" "$DHERE"

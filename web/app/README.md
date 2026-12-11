@@ -15,9 +15,9 @@ Two pages:
 
 One llama.cpp server serves both models: the adapter is loaded with
 `--lora-init-without-apply` and each request sends `lora: [{id: 0, scale}]`,
-0 for the base model and 1 for the adapter. When the hosted endpoint is asleep
-(free Hugging Face Space), the page shows a wake-up notice and polls for up
-to three minutes.
+0 for the base model and 1 for the adapter. When the hosted endpoint is cold
+(AWS Lambda after a quiet period), the page shows a wake-up notice and polls
+for up to three minutes.
 
 ## Run locally
 
@@ -55,6 +55,7 @@ and copy the database to `public/` before rebuilding.
   worker if a query exceeds two seconds. This is a defense for a small,
   fictional browser database, not a general SQL sandbox for untrusted data.
 - Production limits (quotas, token caps, origins) are enforced by the gateway in
-  `deploy/hf-space/app.py`, not here. See `docs/deployment.md`.
+  `deploy/hf-space/app.py` (deployed to AWS Lambda), not here. See
+  `docs/deployment.md`.
 - This app uses [sql.js](https://github.com/sql-js/sql.js/) for SQLite in
   WebAssembly and [Three.js](https://threejs.org/) for the animated scene.

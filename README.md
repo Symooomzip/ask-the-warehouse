@@ -6,8 +6,8 @@ sales data warehouse; you get a table and a chart, and can see every step.
 
 **[Try it live →](https://symooomzip.github.io/ask-the-warehouse/live.html)** · [Recorded example](https://symooomzip.github.io/ask-the-warehouse/) · [Evaluation](docs/evaluation.md)
 
-> The model runs on free hosting that sleeps when idle. The first question after
-> a quiet period can take up to a minute while it wakes; the page says so.
+> The model runs on AWS Lambda, which shuts down when idle. The first question
+> after a quiet period takes about 40 seconds while it wakes; the page says so.
 
 ## What it does
 
@@ -22,6 +22,13 @@ sales data warehouse; you get a table and a chart, and can see every step.
 - **Safe execution.** A guard allows one `SELECT`/`WITH` statement and rejects
   write keywords; SQLite runs read-only in a Web Worker with a 2-second and
   100-row limit. Data and results never leave the browser.
+- **Know the data before you ask.** A mini dashboard (revenue, orders,
+  monthly trend, categories, cities, segments) and a schema explorer with
+  column descriptions, real values and ready questions, all computed in the
+  browser from the same SQLite file the model queries.
+- **Readable results.** Headline numbers for single answers, line charts for
+  time series, bars for rankings, a sortable table and CSV export; three
+  light colour themes.
 - **Honest evaluation.** 40 hand-written questions × English/French, scored by
   executing the SQL, with failures published.
 
@@ -53,8 +60,8 @@ What I learned from it:
 ## How it fits together
 
 ```
- browser (GitHub Pages)                         Hugging Face Space (Docker, CPU)
- ----------------------                         --------------------------------
+ browser (GitHub Pages)                         AWS Lambda (container, CPU)
+ ----------------------                         ---------------------------
  question (EN/FR) + table definitions  ──────►  FastAPI gateway: allow-list, quotas,
                                                 CORS, 256-token cap, kill switch
                                                           │
@@ -73,7 +80,7 @@ What I learned from it:
 | Folder | Contents |
 |---|---|
 | [`web/app/`](web/app/) | The site: recorded example (`index.html`), live demo (`live.html`), SQL guard, schema hints, SQLite worker, Three.js scene |
-| [`deploy/`](deploy/) | Hugging Face Space (Dockerfile, gateway, start script) and the upload script |
+| [`deploy/`](deploy/) | Model gateway (FastAPI + llama.cpp), its AWS Lambda image and deploy script, and a Hugging Face Space alternative |
 | [`eval/`](eval/) | Holdout cases, prediction generator, scorer (strict and lenient), schema-hint retry, summaries and runs |
 | [`training/`](training/) | SFT builders, synthetic star-schema generator, Colab notebooks and training script |
 | [`warehouse/`](warehouse/) | Seeded generator for the fictional star schema |
@@ -112,7 +119,7 @@ repository root. Deployment: [docs/deployment.md](docs/deployment.md).
 | 5 | Error analysis and retry | Done: schema-hint retry |
 | 6 | GGUF export | Done: GGUF LoRA served next to the Q4_K_M base |
 | 7 | Web demo: live, compare, retry, recorded example | Done |
-| 8 | Hosting with cost guardrails | Space and Pages configured; see deployment doc |
+| 8 | Hosting with cost guardrails | Done: AWS Lambda + GitHub Pages; see [deployment](docs/deployment.md) |
 
 ## License
 
