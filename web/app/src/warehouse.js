@@ -33,7 +33,7 @@ const TABLE_INFO = {
       signup_date: 'Date the customer joined (yyyy-mm-dd)',
     },
     questions: [
-      'Which five cities had the highest sales in 2025?',
+      'Which five cities had the highest sales amount in 2025?',
       'How many customers signed up each year?',
       'Quels clients Corporate ont le plus dépensé en 2024 ?',
     ],
@@ -68,7 +68,7 @@ const TABLE_INFO = {
     },
     questions: [
       'What was the total sales amount by month in 2024?',
-      'Compare total sales on weekends and weekdays in 2025.',
+      'Compare total sales amount on weekends and weekdays in 2025.',
       'Quel trimestre de 2025 a eu le plus de ventes ?',
     ],
   },
@@ -159,7 +159,7 @@ function renderDashboard(host, data, onAsk) {
     chartCard('Revenue by category', `${year}`, barChart(data.byCategory.map(([label, value]) => ({ label, value })), { measure: 'Revenue' }),
       `What was the total sales amount by product category in ${year}?`, onAsk),
     chartCard('Top cities', `${year} · revenue`, barChart(data.byCity.map(([label, value]) => ({ label, value })), { measure: 'Revenue' }),
-      `Which five cities had the highest sales in ${year}?`, onAsk),
+      `Which five cities had the highest sales amount in ${year}?`, onAsk),
     chartCard('Customer segments', `${year} · revenue`, barChart(data.bySegment.map(([label, value]) => ({ label, value })), { measure: 'Revenue' }),
       `What was the total sales amount by customer segment in ${year}?`, onAsk),
   );
