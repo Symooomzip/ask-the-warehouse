@@ -105,7 +105,7 @@ was chosen on dev, then the holdout was run once.
 - Checked on the live site: "sales" alone is read as units sold, so ask for the
   "sales amount" when you mean money. Of the site's own suggestions, "discount
   above 10 %" (in French) returned a wrong count, and "most expensive products"
-  failed on the first try.
+  failed even after the retry.
 - The seven remaining failures: a forgotten category filter (2), the wrong column
   (2), a sum instead of a maximum, an invented column, and joins without their
   condition. Five of the seven run and return a wrong answer without an error.
