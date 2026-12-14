@@ -130,11 +130,15 @@ def main() -> None:
     parser.add_argument("--max-tokens", type=int, default=1024)
     parser.add_argument("--checkpointing", action="store_true")
     parser.add_argument("--max-steps", type=int, default=0, help="stop early, to test the setup")
+    parser.add_argument("--memory-fraction", type=float, default=0.87, help="share of the card PyTorch may use")
     parser.add_argument("--save-every", type=int, default=50, help="steps between resume points")
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
 
     torch.manual_seed(args.seed)
+    # On Windows the driver spills into slow system RAM instead of failing. With a cap,
+    # PyTorch frees its cached blocks and tries again, and the run stays on the card.
+    torch.cuda.set_per_process_memory_fraction(args.memory_fraction)
     rng = random.Random(args.seed)
     tokenizer = AutoTokenizer.from_pretrained(args.base)
     train = encode(args.data / "train.jsonl", tokenizer, args.max_tokens)
@@ -230,6 +234,7 @@ def main() -> None:
                 print(f"step {step}/{total} loss {sum(recent) / min(done_now, 20):.4f} | {speed:.2f} s/step | {speed * (total - step) / 60:.0f} min left"
                       f" | peak {torch.cuda.max_memory_allocated() / 2**30:.1f} GB", flush=True)
                 recent = []
+                torch.cuda.empty_cache()  # sentence lengths vary, so unused block sizes pile up
             if step % args.save_every == 0 and step < total:
                 save_resume(epoch, start + args.accumulate, epoch_rng)
             if step >= total:
