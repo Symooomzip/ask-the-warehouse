@@ -100,6 +100,8 @@ was chosen on dev, then the holdout was run once.
   names), but this is transfer to a new schema, not to new kinds of questions.
   Expect lower accuracy on free-form questions.
 - 80 variants are 40 questions in two languages: a small test.
+- The site sends the schema without SQL comments. With that prompt v3 scores
+  70/80 before the retry (71/80 with the evaluation's schema text).
 - The seven remaining failures: a forgotten category filter (2), the wrong column
   (2), a sum instead of a maximum, an invented column, and joins without their
   condition. Five of the seven run and return a wrong answer without an error.

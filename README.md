@@ -48,7 +48,7 @@ Execution accuracy on 80 question variants over the warehouse
 | LoRA pilot 1 (public data, 200 steps) | 4 / 80 | 6 / 80 |
 | **LoRA v3** (11,832 examples, 1,026 schemas) | **71 / 80** | **73 / 80** |
 
-The hosted demo still serves pilot 1; v3 is trained and evaluated but not deployed yet.
+The hosted demo serves v3 by default since 14 December 2026.
 
 What I learned from it:
 
@@ -101,7 +101,7 @@ What I learned from it:
 
 ```powershell
 # model server (base GGUF + adapter; paths are local, ignored files)
-tools\llama\b12849\llama-server.exe --model models\base\qwen2.5-coder-0.5b-instruct-q4_k_m.gguf --lora models\adapter\pilot-001-f16.gguf --lora-init-without-apply --port 8080 --ctx-size 4096 --parallel 2
+tools\llama\b12849\llama-server.exe --model models\base\qwen2.5-coder-0.5b-instruct-q4_k_m.gguf --lora models\adapter\lora-v3-f16.gguf --lora-init-without-apply --port 8080 --ctx-size 4096 --parallel 2
 
 # web app on http://127.0.0.1:5173/
 cd web\app; npm ci; npm run dev
@@ -125,7 +125,7 @@ repository root. Deployment: [docs/deployment.md](docs/deployment.md).
 | 1 | Public training data, SQLite filter, splits | Done |
 | 2 | Fictional warehouse and holdout | Done: 40 EN/FR cases, 18 categories |
 | 3 | Baselines and evaluation harness | Done: strict and lenient scores |
-| 4 | LoRA fine-tuning | Pilot 1 done (no gain); v3 done (73/80), not deployed yet |
+| 4 | LoRA fine-tuning | Pilot 1 done (no gain); v3 done (73/80) and live |
 | 5 | Error analysis and retry | Done: schema-hint retry |
 | 6 | GGUF export | Done: GGUF LoRA served next to the Q4_K_M base |
 | 7 | Web demo: live, compare, retry, recorded example | Done |

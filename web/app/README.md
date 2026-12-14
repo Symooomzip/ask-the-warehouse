@@ -32,7 +32,7 @@ In another terminal, start the local llama.cpp server from the repository
 root (the paths below are local, ignored assets already downloaded to D):
 
 ```powershell
-tools\llama\b12849\llama-server.exe --model models\base\qwen2.5-coder-0.5b-instruct-q4_k_m.gguf --lora models\adapter\pilot-001-f16.gguf --lora-init-without-apply --host 127.0.0.1 --port 8080 --ctx-size 4096 --parallel 2 --threads 6 --n-gpu-layers 0 --log-disable
+tools\llama\b12849\llama-server.exe --model models\base\qwen2.5-coder-0.5b-instruct-q4_k_m.gguf --lora models\adapter\lora-v3-f16.gguf --lora-init-without-apply --host 127.0.0.1 --port 8080 --ctx-size 4096 --parallel 2 --threads 6 --n-gpu-layers 0 --log-disable
 ```
 
 Open `http://127.0.0.1:5173/`. Without the local model server, the badge says

@@ -86,7 +86,7 @@ The script, safe to re-run for updates:
    manifest (`--provenance=false`, which Lambda requires). The build downloads
    the official Qwen GGUF and checks its SHA-256 against the file that was
    scored, uses the same llama.cpp build (b12849), and copies in
-   `models/adapter/pilot-001-f16.gguf`;
+   `models/adapter/lora-v3-f16.gguf`;
 3. pushes it (on Windows it logs in with a throwaway Docker config, because the
    Windows credential store rejects ECR's long token);
 4. creates the execution role (CloudWatch Logs only) and the function
@@ -129,16 +129,15 @@ The first call can take ~40 s (cold start); it should return a model list with
 `python deploy/push_space.py <hf-user>/ask-the-warehouse-api --origin https://<github-user>.github.io`,
 then set `MODEL_ENDPOINT` to `https://<hf-user>-ask-the-warehouse-api.hf.space`.
 
-## Swapping in a new adapter (pilot 2)
+## Swapping in a new adapter
 
 ```powershell
-# after the Colab run, unzip into training\received\pilot-002\
 $env:PYTHONPATH="tools\llama\llama.cpp-b12849\gguf-py"
-.venv\Scripts\python tools\llama\llama.cpp-b12849\convert_lora_to_gguf.py training\received\pilot-002\adapter --base-model-id Qwen/Qwen2.5-Coder-0.5B-Instruct --outtype f16 --outfile models\adapter\pilot-002-f16.gguf
+.venv\Scripts\python tools\llama\llama.cpp-b12849\convert_lora_to_gguf.py <run>\epoch-<n> --base-model-id Qwen/Qwen2.5-Coder-0.5B-Instruct --outtype f16 --outfile models\adapter\<name>-f16.gguf
 ```
 
 Score it with the commands in [evaluation.md](evaluation.md) (start
-`llama-server` with `--lora models\adapter\pilot-002-f16.gguf`). Only if it
+`llama-server` with `--lora models\adapter\<name>-f16.gguf`). Only if it
 beats the current numbers: update the scores in `web/app/index.html` and
 `live.html`, make it the default model, and re-run the deploy script with the new adapter:
-`ADAPTER=models/adapter/pilot-002-f16.gguf bash deploy/deploy_lambda.sh https://<github-user>.github.io`.
+`ADAPTER=models/adapter/<name>-f16.gguf bash deploy/deploy_lambda.sh https://<github-user>.github.io`.

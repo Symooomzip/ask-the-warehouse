@@ -15,7 +15,7 @@ NAME="ask-the-warehouse-api"
 AWS="${AWS_CLI:-aws}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/.." && pwd)"
-ADAPTER="${ADAPTER:-$ROOT/models/adapter/pilot-001-f16.gguf}"   # override to deploy another adapter
+ADAPTER="${ADAPTER:-$ROOT/models/adapter/lora-v3-f16.gguf}"   # override to deploy another adapter
 export MSYS_NO_PATHCONV=1   # keep Git Bash from rewriting ARNs and paths
 
 ACCOUNT="$($AWS sts get-caller-identity --query Account --output text --region "$REGION")"

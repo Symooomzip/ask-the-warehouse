@@ -242,7 +242,7 @@ async function runCard(card, question, { repair, primary }) {
 }
 
 function selectedModels() {
-  const mode = document.querySelector('input[name="model"]:checked')?.value || 'base';
+  const mode = document.querySelector('input[name="model"]:checked')?.value || 'tuned';
   return mode === 'compare' ? ['base', 'tuned'] : [mode];
 }
 

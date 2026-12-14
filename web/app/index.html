@@ -47,8 +47,8 @@ document.documentElement.dataset.theme=t})();
   </figure>
   <div class="eval">
    <div class="label">Evaluation</div><h2>Execution accuracy</h2>
-   <dl class="eval-grid"><div><dt>Base model</dt><dd>6 / 80</dd></div><div><dt>Base + 3 examples</dt><dd>13 / 80</dd></div><div><dt>LoRA pilot 1</dt><dd>4 / 80</dd></div></dl>
-   <p class="eval-note">40 questions × EN/FR on an unseen warehouse. Schema-aware retry adds 2 each. <a href="https://github.com/Symooomzip/ask-the-warehouse/blob/main/docs/evaluation.md">Method</a></p>
+   <dl class="eval-grid"><div><dt>Base model</dt><dd>6 / 80</dd></div><div><dt>Base + 3 examples</dt><dd>13 / 80</dd></div><div><dt>Fine-tuned (LoRA v3)</dt><dd>71 / 80</dd></div></dl>
+   <p class="eval-note">40 questions × EN/FR on a warehouse kept out of training; the question types are similar. Schema-aware retry adds 2 each. <a href="https://github.com/Symooomzip/ask-the-warehouse/blob/main/docs/evaluation.md">Method</a></p>
   </div>
  </section>
  <div class="strip"><span><strong>EXAMPLE PLAYBACK</strong> · <span id="playback-text" role="status" aria-atomic="true">Ready to play.</span></span><span>Prepared SQL · fictional sales data</span></div>
