@@ -125,7 +125,7 @@ repository root. Deployment: [docs/deployment.md](docs/deployment.md).
 | 1 | Public training data, SQLite filter, splits | Done |
 | 2 | Fictional warehouse and holdout | Done: 40 EN/FR cases, 18 categories |
 | 3 | Baselines and evaluation harness | Done: strict and lenient scores |
-| 4 | LoRA fine-tuning | Pilot 1 done (no gain); pilot 2 data and notebook ready |
+| 4 | LoRA fine-tuning | Pilot 1 done (no gain); v3 done (73/80), not deployed yet |
 | 5 | Error analysis and retry | Done: schema-hint retry |
 | 6 | GGUF export | Done: GGUF LoRA served next to the Q4_K_M base |
 | 7 | Web demo: live, compare, retry, recorded example | Done |
