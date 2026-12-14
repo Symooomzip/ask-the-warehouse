@@ -1,0 +1,50 @@
+{
+  "base": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+  "data": "data",
+  "out": "v3",
+  "epochs": 2,
+  "batch": 4,
+  "accumulate": 4,
+  "lr": 0.0002,
+  "rank": 32,
+  "alpha": 64,
+  "max_tokens": 1024,
+  "checkpointing": false,
+  "max_steps": 0,
+  "memory_fraction": 0.87,
+  "save_every": 50,
+  "seed": 42,
+  "steps": 1480,
+  "history": [
+    {
+      "step": 0,
+      "dev_loss": 0.6886055991334258
+    },
+    {
+      "step": 740,
+      "epoch": 1,
+      "dev_loss": 0.007888666934893068
+    },
+    {
+      "step": 1480,
+      "epoch": 2,
+      "dev_loss": 0.008853428397301372
+    }
+  ],
+  "train_examples": 11832,
+  "dev_examples": 300,
+  "minutes": 122.9,
+  "resumed_times": 1,
+  "gpu": "NVIDIA GeForce GTX 1060",
+  "torch": "2.14.1+cu126",
+  "train_sha256": "5b036ae45897ea8551f16ee26d11046f51057f41c8e7d0552b3f858c41f2517f",
+  "dev_sha256": "b478971d0762bf25ffa7eb73eb368c6ebadc5da0707312b2a497b410e73d6d9b",
+  "base_sha256": "f9523886352217ded3aeeef552b381af79d568c6d49a4b9e423288cea56b0a44",
+  "note": "The run was resumed once, from step 450. Epoch 2 was chosen on dev execution accuracy.",
+  "dev_execution_accuracy": {
+    "base": "24/300",
+    "epoch_1": "263/300",
+    "epoch_2": "289/300"
+  },
+  "adapter_gguf_sha256": "61d724e9a5531530dc5db0a059046a05b2ef2d9d88694e24a00efe31652885a5"
+}

@@ -13,7 +13,8 @@ import tempfile
 
 from score_predictions import score
 
-LABELS = {"base": "Base model", "few-shot": "Base + 3 examples", "fine-tuned": "Fine-tuned (LoRA pilot)"}
+LABELS = {"base": "Base model", "few-shot": "Base + 3 examples", "fine-tuned": "Fine-tuned (LoRA pilot)",
+          "lora-v3": "Fine-tuned (LoRA v3)"}
 
 
 def first_attempt(rows: list[dict]) -> list[dict]:
@@ -40,7 +41,7 @@ def main() -> None:
     parser.add_argument("folder", type=Path)
     args = parser.parse_args()
     summary = []
-    for name in ("base", "few-shot", "fine-tuned"):
+    for name in LABELS:
         path = args.folder / f"{name}.jsonl"
         if not path.exists():
             continue

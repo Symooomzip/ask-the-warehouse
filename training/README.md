@@ -1,4 +1,19 @@
-# Supervised training input
+# Training
+
+## LoRA v3: the current model
+
+```bash
+python training/synth_v3.py --out <data>            # train, dev and the dev databases
+python training/train_lora.py --base <qwen folder> --data <data> --out <run>
+python training/score_dev.py --data <data> --out dev.jsonl   # llama-server with the adapter running
+```
+
+`train_lora.py` needs an NVIDIA card with 6 GB, and torch, transformers and
+safetensors. It saves every 50 steps; run the same command again to resume.
+Results and limits are in `docs/evaluation.md`. The rest of this page describes
+the first pilot.
+
+## Pilot 1: supervised training input
 
 `python training/build_sft.py` converts the validated English examples into
 chat records under `training/processed/`. It writes **train** and **dev** only.

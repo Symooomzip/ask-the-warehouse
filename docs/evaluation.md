@@ -74,7 +74,37 @@ Predictions, manifests and per-case results are in `eval/runs/v2/`.
    passes are unrounded averages and totals, and row orders the question did
    not ask for. None needed the extra-column rule on this run.
 
-### Pilot 2 (prepared, not yet trained)
+### LoRA v3 (14 December 2026)
+
+Same base model, new data and training. `training/synth_v3.py` composes questions
+(metric × grouping × filters × order) in English and French over 18 invented
+domains, each rebuilt with many table names, keys, column orders and date styles:
+11,232 generated examples plus 600 public ones, 1,026 schemas in total. Generated
+queries are executed and ranking ties are dropped. `training/train_lora.py`
+trained rank 32 for two epochs on a GTX 1060 (`training/v3-manifest.json`).
+
+| Model | Dev: 300 questions, two unseen domains | Holdout | Holdout + retry |
+|---|---:|---:|---:|
+| Base model | 24/300 | 6/80 | 8/80 |
+| v3, epoch 1 | 263/300 | not run | not run |
+| **v3, epoch 2** | **289/300** | **71/80** | **73/80** |
+
+With the retry: 36/40 in English, 37/40 in French, 57/80 strict. The checkpoint
+was chosen on dev, then the holdout was run once.
+
+**Read this score with its limits.**
+
+- The question shapes overlap with the holdout's, and the generator's author had
+  read the holdout before writing it. No holdout question, warehouse table or
+  row is in the training data (the generator checks the questions and table
+  names), but this is transfer to a new schema, not to new kinds of questions.
+  Expect lower accuracy on free-form questions.
+- 80 variants are 40 questions in two languages: a small test.
+- The seven remaining failures: a forgotten category filter (2), the wrong column
+  (2), a sum instead of a maximum, an invented column, and joins without their
+  condition. Five of the seven run and return a wrong answer without an error.
+
+### Pilot 2 (replaced by v3, never trained)
 
 `training/synth_star.py` generates about 7,200 execution-verified English/French
 examples over eight invented star schemas (library, airline, clinic,
@@ -99,6 +129,9 @@ python generate_predictions.py --adapter ../models/adapter/pilot-001-f16.gguf --
 python repair_pass.py runs/v2/base.jsonl
 python repair_pass.py runs/v2/few-shot.jsonl --few-shot
 python repair_pass.py runs/v2/fine-tuned.jsonl --adapter
+# restart llama-server with the v3 adapter for these two
+python generate_predictions.py --adapter ../models/adapter/lora-v3-f16.gguf --out runs/v2/lora-v3.jsonl
+python repair_pass.py runs/v2/lora-v3.jsonl --adapter
 python summarize.py runs/v2
 ```
 
